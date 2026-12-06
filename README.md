@@ -89,7 +89,7 @@ Add screenshots of your program in this section.
 
 **Main Menu**
 
-![Main Menu](screenshots/main-menu.png)
+![Main Menu](screenshots/mainmenu.png)
 
 **Caesar Encryption**
 
