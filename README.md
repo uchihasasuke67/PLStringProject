@@ -1,7 +1,7 @@
 
 # Project: String Encryption and Decryption
 
-![Project Image](image.png)
+![Project Image](screenshots/image.jpg)
 
 ## Prepared By:
 
