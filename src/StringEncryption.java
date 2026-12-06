@@ -3,8 +3,33 @@ import java.util.Scanner;
 
 public class StringEncryption {
 
-    // Caesar Encryption
+    // 1. Check if a character is an English letter
+    public static boolean isEnglishLetter(char ch) {
+        return (ch >= 'A' && ch <= 'Z') ||
+                (ch >= 'a' && ch <= 'z');
+    }
+
+    // 2. Check if the keyword is valid
+    public static boolean isValidKeyword(String key) {
+
+        if (key.length() == 0) {
+            return false;
+        }
+
+        for (int i = 0; i < key.length(); i++) {
+            char ch = key.charAt(i);
+
+            if (!isEnglishLetter(ch)) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    // 3. Caesar Encryption
     public static String caesarEncrypt(String text, int key) {
+
         StringBuilder result = new StringBuilder();
 
         key = key % 26;
@@ -14,6 +39,7 @@ public class StringEncryption {
         }
 
         for (int i = 0; i < text.length(); i++) {
+
             char ch = text.charAt(i);
 
             if (ch >= 'A' && ch <= 'Z') {
@@ -29,24 +55,24 @@ public class StringEncryption {
         return result.toString();
     }
 
-    // Caesar Decryption
+    // 4. Caesar Decryption
     public static String caesarDecrypt(String text, int key) {
         return caesarEncrypt(text, -key);
     }
 
-    // Vigenere Encryption
+    // 5. Vigenere Encryption
     public static String vigenereEncrypt(String text, String key) {
+
         StringBuilder result = new StringBuilder();
 
         key = key.toUpperCase();
         int keyIndex = 0;
 
         for (int i = 0; i < text.length(); i++) {
+
             char ch = text.charAt(i);
 
-            if (Character.isLetter(ch) &&
-                    ((ch >= 'A' && ch <= 'Z') ||
-                            (ch >= 'a' && ch <= 'z'))) {
+            if (isEnglishLetter(ch)) {
 
                 int shift = key.charAt(keyIndex % key.length()) - 'A';
 
@@ -66,19 +92,19 @@ public class StringEncryption {
         return result.toString();
     }
 
-    // Vigenere Decryption
+    // 6. Vigenere Decryption
     public static String vigenereDecrypt(String text, String key) {
+
         StringBuilder result = new StringBuilder();
 
         key = key.toUpperCase();
         int keyIndex = 0;
 
         for (int i = 0; i < text.length(); i++) {
+
             char ch = text.charAt(i);
 
-            if (Character.isLetter(ch) &&
-                    ((ch >= 'A' && ch <= 'Z') ||
-                            (ch >= 'a' && ch <= 'z'))) {
+            if (isEnglishLetter(ch)) {
 
                 int shift = key.charAt(keyIndex % key.length()) - 'A';
 
@@ -98,6 +124,85 @@ public class StringEncryption {
         return result.toString();
     }
 
+    // 7. Display the menu
+    public static void printMenu() {
+
+        System.out.println("\n===== STRING ENCRYPTION =====");
+        System.out.println("1. Caesar Encryption");
+        System.out.println("2. Caesar Decryption");
+        System.out.println("3. Vigenere Encryption");
+        System.out.println("4. Vigenere Decryption");
+        System.out.println("5. Exit");
+        System.out.print("Choose an option: ");
+    }
+
+    // 8. Run Caesar Encryption
+    public static void runCaesarEncryption(Scanner input) {
+
+        System.out.print("Enter your text: ");
+        String text = input.nextLine();
+
+        System.out.print("Enter shift key: ");
+        int key = input.nextInt();
+        input.nextLine();
+
+        System.out.println("Encrypted text: " +
+                caesarEncrypt(text, key));
+    }
+
+    // 9. Run Caesar Decryption
+    public static void runCaesarDecryption(Scanner input) {
+
+        System.out.print("Enter encrypted text: ");
+        String text = input.nextLine();
+
+        System.out.print("Enter shift key: ");
+        int key = input.nextInt();
+        input.nextLine();
+
+        System.out.println("Decrypted text: " +
+                caesarDecrypt(text, key));
+    }
+
+    // 10. Run Vigenere Encryption
+    public static void runVigenereEncryption(Scanner input) {
+
+        System.out.print("Enter your text: ");
+        String text = input.nextLine();
+
+        System.out.print("Enter keyword: ");
+        String key = input.nextLine();
+
+        if (isValidKeyword(key)) {
+            System.out.println("Encrypted text: " +
+                    vigenereEncrypt(text, key));
+        }
+        else {
+            System.out.println(
+                    "Keyword must contain only English letters and cannot be empty.");
+        }
+    }
+
+    // 11. Run Vigenere Decryption
+    public static void runVigenereDecryption(Scanner input) {
+
+        System.out.print("Enter encrypted text: ");
+        String text = input.nextLine();
+
+        System.out.print("Enter keyword: ");
+        String key = input.nextLine();
+
+        if (isValidKeyword(key)) {
+            System.out.println("Decrypted text: " +
+                    vigenereDecrypt(text, key));
+        }
+        else {
+            System.out.println(
+                    "Keyword must contain only English letters and cannot be empty.");
+        }
+    }
+
+    // 12. Main method
     public static void main(String[] args) {
 
         Scanner input = new Scanner(System.in);
@@ -106,112 +211,22 @@ public class StringEncryption {
 
         while (choice != 5) {
 
-            System.out.println("\n===== STRING ENCRYPTION =====");
-            System.out.println("1. Caesar Encryption");
-            System.out.println("2. Caesar Decryption");
-            System.out.println("3. Vigenere Encryption");
-            System.out.println("4. Vigenere Decryption");
-            System.out.println("5. Exit");
+            printMenu();
 
-            System.out.print("Choose an option: ");
             choice = input.nextInt();
             input.nextLine();
 
             if (choice == 1) {
-
-                System.out.print("Enter your text: ");
-                String text = input.nextLine();
-
-                System.out.print("Enter shift key: ");
-                int key = input.nextInt();
-                input.nextLine();
-
-                System.out.println("Encrypted text: "
-                        + caesarEncrypt(text, key));
-
+                runCaesarEncryption(input);
             }
             else if (choice == 2) {
-
-                System.out.print("Enter encrypted text: ");
-                String text = input.nextLine();
-
-                System.out.print("Enter shift key: ");
-                int key = input.nextInt();
-                input.nextLine();
-
-                System.out.println("Decrypted text: "
-                        + caesarDecrypt(text, key));
-
+                runCaesarDecryption(input);
             }
             else if (choice == 3) {
-
-                System.out.print("Enter your text: ");
-                String text = input.nextLine();
-
-                System.out.print("Enter keyword: ");
-                String key = input.nextLine();
-
-                if (key.length() > 0) {
-
-                    boolean valid = true;
-
-                    for (int i = 0; i < key.length(); i++) {
-                        char ch = key.charAt(i);
-
-                        if (!((ch >= 'A' && ch <= 'Z') ||
-                                (ch >= 'a' && ch <= 'z'))) {
-                            valid = false;
-                        }
-                    }
-
-                    if (valid) {
-                        System.out.println("Encrypted text: "
-                                + vigenereEncrypt(text, key));
-                    }
-                    else {
-                        System.out.println("Keyword must contain only English letters.");
-                    }
-
-                }
-                else {
-                    System.out.println("Keyword cannot be empty.");
-                }
-
+                runVigenereEncryption(input);
             }
             else if (choice == 4) {
-
-                System.out.print("Enter encrypted text: ");
-                String text = input.nextLine();
-
-                System.out.print("Enter keyword: ");
-                String key = input.nextLine();
-
-                if (key.length() > 0) {
-
-                    boolean valid = true;
-
-                    for (int i = 0; i < key.length(); i++) {
-                        char ch = key.charAt(i);
-
-                        if (!((ch >= 'A' && ch <= 'Z') ||
-                                (ch >= 'a' && ch <= 'z'))) {
-                            valid = false;
-                        }
-                    }
-
-                    if (valid) {
-                        System.out.println("Decrypted text: "
-                                + vigenereDecrypt(text, key));
-                    }
-                    else {
-                        System.out.println("Keyword must contain only English letters.");
-                    }
-
-                }
-                else {
-                    System.out.println("Keyword cannot be empty.");
-                }
-
+                runVigenereDecryption(input);
             }
             else if (choice == 5) {
                 System.out.println("Program finished.");
