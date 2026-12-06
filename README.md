@@ -93,23 +93,23 @@ Add screenshots of your program in this section.
 
 **Caesar Encryption**
 
-![Caesar Encryption](screenshots/caesar-encryption.png)
+![Caesar Encryption](screenshots/caesarencryption.png)
 
 **Caesar Decryption**
 
-![Caesar Decryption](screenshots/caesar-decryption.png)
+![Caesar Decryption](screenshots/caesardecryption.png)
 
 **Vigenère Encryption**
 
-![Vigenere Encryption](screenshots/vigenere-encryption.png)
+![Vigenere Encryption](screenshots/vigenereencryption.png)
 
 **Vigenère Decryption**
 
-![Vigenere Decryption](screenshots/vigenere-decryption.png)
+![Vigenere Decryption](screenshots/vigeneredecryption.png)
 
 **Invalid Keyword**
 
-![Invalid Keyword](screenshots/invalid-keyword.png)
+![Invalid Keyword](screenshots/invalidkeyword.png)
 
 ### Tests
 
