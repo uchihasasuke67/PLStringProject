@@ -23,7 +23,7 @@ Click [here](https://canva.link/gvrx2g3j0585jo6) to open my presentation.
 
 ### Video Link
 
-Click [here]() to watch my project demonstration.
+Click [here](https://canva.link/fleise9zoi9wmam) to watch my project demonstration.
 
 ### Description
 
